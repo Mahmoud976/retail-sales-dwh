@@ -7,6 +7,8 @@
 
 [![Dashboard](docs/screenshot-desktop.png)](https://mahmoud976.github.io/retail-sales-dwh/)
 
+<p align="center"><img src="docs/screenshot-phone.png" width="300" alt="The dashboard on a phone"></p>
+
 *Built by the pipeline, not by hand: `make demo` reads the six SQL marts and renders one
 self-contained page - monthly revenue, top markets, RFM segments, cohort retention, top
 products and the sixteen quality checks of the last run. No Power BI licence, no CDN.*

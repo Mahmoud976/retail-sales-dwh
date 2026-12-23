@@ -1,9 +1,10 @@
 PY ?= python3
 export PYTHONPATH := src
 
-.PHONY: help install data run sample test bi clean all
+.PHONY: help install data run sample test bi demo clean all
 
 help:
+	@echo "make demo     - rebuild docs/index.html from the marts"
 	@echo "make install  - install python dependencies"
 	@echo "make data     - download and stage the raw workbook (~45 MB, one time)"
 	@echo "make run      - full pipeline against the real 1.07M-row dataset"
@@ -29,6 +30,9 @@ test:
 
 bi:
 	$(PY) powerbi/export_for_bi.py
+
+demo:
+	$(PY) scripts/build_demo.py
 
 clean:
 	rm -rf data/raw data/staging data/*.duckdb data/*.duckdb.wal reports/*.json powerbi/data

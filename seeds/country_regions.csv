@@ -1,0 +1,44 @@
+country,region,is_domestic
+United Kingdom,United Kingdom,true
+EIRE,Ireland,false
+Channel Islands,Europe,false
+European Community,Europe,false
+Austria,Europe,false
+Belgium,Europe,false
+Cyprus,Europe,false
+Czech Republic,Europe,false
+Denmark,Europe,false
+Finland,Europe,false
+France,Europe,false
+Germany,Europe,false
+Greece,Europe,false
+Iceland,Europe,false
+Italy,Europe,false
+Lithuania,Europe,false
+Malta,Europe,false
+Netherlands,Europe,false
+Norway,Europe,false
+Poland,Europe,false
+Portugal,Europe,false
+Spain,Europe,false
+Sweden,Europe,false
+Switzerland,Europe,false
+Bahrain,Middle East,false
+Israel,Middle East,false
+Lebanon,Middle East,false
+Saudi Arabia,Middle East,false
+United Arab Emirates,Middle East,false
+Nigeria,Africa,false
+RSA,Africa,false
+Australia,Asia Pacific,false
+Hong Kong,Asia Pacific,false
+Japan,Asia Pacific,false
+Korea,Asia Pacific,false
+Singapore,Asia Pacific,false
+Thailand,Asia Pacific,false
+Bermuda,Americas,false
+Brazil,Americas,false
+Canada,Americas,false
+USA,Americas,false
+West Indies,Americas,false
+Unspecified,Unknown,false

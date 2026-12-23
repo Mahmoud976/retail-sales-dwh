@@ -1,0 +1,39 @@
+digraph architecture {
+  graph [rankdir=TB, splines=ortho, nodesep=0.30, ranksep=0.42, bgcolor="white", pad=0.25, fontname="Helvetica"];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, color="#c3ccd8", penwidth=1.2, margin="0.16,0.10"];
+  edge  [color="#7d8da1", penwidth=1.3, arrowsize=0.8];
+
+  raw [label="SOURCE  ·  UCI Online Retail II\n2 worksheets · 1,067,371 rows · Dec 2009 – Dec 2011", fillcolor="#eef2f7"];
+
+  subgraph cluster_python {
+    label="PYTHON PIPELINE  (src/retail_dwh)"; fontsize=11; fontcolor="#5a6b80"; style="dashed,rounded"; color="#c3ccd8";
+    extract [label="1  extract.py\nstream both worksheets → parquet", fillcolor="#e8f1fa"];
+    clean   [label="2  transform.clean_lines\nnormalise · de-duplicate the Dec-2010 overlap\nline-type rules · return / cancellation flags", fillcolor="#e8f1fa"];
+    model   [label="3  transform.build_*\nstar schema: 4 dimensions + fact, product SCD2", fillcolor="#e8f1fa"];
+  }
+
+  seeds [label="SEEDS  ·  country_regions.csv  ·  stock_code_types.csv  ·  description_rules.csv", fillcolor="#f7f4ec", fontsize=11];
+
+  subgraph cluster_warehouse {
+    label="DUCKDB WAREHOUSE  (one file, no server)"; fontsize=11; fontcolor="#5a6b80"; style="dashed,rounded"; color="#c3ccd8";
+    dims [label="dim_date  ·  dim_product (SCD2)  ·  dim_customer  ·  dim_country", fillcolor="#e9f4ee"];
+    fact [label="fact_sales  ·  1,033,034 invoice lines", fillcolor="#e9f4ee"];
+    marts [label="4  marts, written in SQL\nsales_monthly · country_monthly · product_performance\ncustomer_rfm · cohort_retention · kpi_summary", fillcolor="#e9f4ee"];
+  }
+
+  quality [label="5  quality.py  ·  16 checks, a critical failure fails the run", fillcolor="#fbeaea"];
+  tests   [label="pytest  ·  GitHub Actions CI (runs on the committed 80k-row sample)", fillcolor="#fbeaea"];
+
+  bi [label="CONSUMPTION\nPower BI semantic model + report  ·  Tableau Public (project 2)", fillcolor="#fdeee4"];
+
+  raw -> extract -> clean -> model -> dims;
+  model -> fact;
+  seeds -> clean [style=dashed, color="#b9a67a"];
+  seeds -> model [style=dashed, color="#b9a67a"];
+  dims -> marts;
+  fact -> marts;
+  marts -> quality;
+  fact -> quality [style=dashed];
+  quality -> tests [style=dashed];
+  marts -> bi;
+}

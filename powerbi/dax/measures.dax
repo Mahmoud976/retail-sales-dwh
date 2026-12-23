@@ -1,0 +1,80 @@
+// ===========================================================================
+// Measures for the Online Retail II report.
+// Create a blank query table called "_Measures" and add these one by one, or
+// add them to the fact table. Table names match the CSV export exactly.
+// ===========================================================================
+
+-- Money -------------------------------------------------------------------
+Gross Revenue =
+CALCULATE (
+    SUM ( fact_sales[revenue] ),
+    fact_sales[line_type] = "product",
+    fact_sales[is_return] = FALSE ()
+)
+
+Return Value =
+CALCULATE (
+    ABS ( SUM ( fact_sales[revenue] ) ),
+    fact_sales[is_return] = TRUE ()
+)
+
+Net Revenue = [Gross Revenue] - [Return Value]
+
+Return Rate = DIVIDE ( [Return Value], [Gross Revenue] )
+
+-- Volume ------------------------------------------------------------------
+Orders =
+CALCULATE (
+    DISTINCTCOUNT ( fact_sales[invoice_no] ),
+    fact_sales[line_type] = "product",
+    fact_sales[is_return] = FALSE ()
+)
+
+Units Sold =
+CALCULATE (
+    SUM ( fact_sales[quantity] ),
+    fact_sales[line_type] = "product",
+    fact_sales[is_return] = FALSE ()
+)
+
+Average Order Value = DIVIDE ( [Gross Revenue], [Orders] )
+
+Active Customers =
+CALCULATE (
+    DISTINCTCOUNT ( fact_sales[customer_key] ),
+    fact_sales[customer_key] > 0,
+    fact_sales[is_return] = FALSE ()
+)
+
+Revenue per Customer = DIVIDE ( [Gross Revenue], [Active Customers] )
+
+-- Time intelligence (requires dim_date marked as the date table) -----------
+Revenue PY =
+CALCULATE ( [Gross Revenue], SAMEPERIODLASTYEAR ( dim_date[full_date] ) )
+
+Revenue YoY % =
+VAR prior = [Revenue PY]
+RETURN DIVIDE ( [Gross Revenue] - prior, prior )
+
+Revenue MoM % =
+VAR prior =
+    CALCULATE ( [Gross Revenue], DATEADD ( dim_date[full_date], -1, MONTH ) )
+RETURN DIVIDE ( [Gross Revenue] - prior, prior )
+
+-- Customer view (uses the RFM mart, pre-aggregated per customer) -----------
+Customers in Segment = COUNTROWS ( mart_customer_rfm )
+
+Segment Revenue = SUM ( mart_customer_rfm[monetary] )
+
+Champions Share of Revenue =
+DIVIDE (
+    CALCULATE ( [Segment Revenue], mart_customer_rfm[segment] = "Champions" ),
+    [Segment Revenue]
+)
+
+-- Retention (uses the cohort mart) ----------------------------------------
+Retention Month 1 =
+CALCULATE (
+    AVERAGE ( mart_cohort_retention[retention_rate] ),
+    mart_cohort_retention[month_index] = 1
+)

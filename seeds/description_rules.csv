@@ -1,0 +1,27 @@
+token,line_type,note
+damag,adjustment,Damaged stock written off
+fault,adjustment,Faulty stock written off
+wonky,adjustment,Seconds / imperfect stock
+broken,adjustment,Broken stock written off
+smashed,adjustment,Broken stock written off
+crush,adjustment,Crushed stock written off
+missing,adjustment,Stock recorded as missing
+found,adjustment,Stock found during a count
+wrong,adjustment,Line booked against the wrong code
+adjust,adjustment,Manual adjustment
+dotcom,adjustment,Marketplace / website adjustment
+sold as set,adjustment,Multi-item bundle booked on one code
+website,adjustment,Website correction
+reverse,adjustment,Reversal of an earlier entry
+amazon,adjustment,Marketplace adjustment
+check,adjustment,Line flagged for review
+mixed,adjustment,Mixed stock booked on one code
+test,adjustment,Test line
+cargo,adjustment,Stock committed to a cargo order
+donated,adjustment,Charity donation of stock
+mailout,adjustment,Marketing mailout
+allocate,adjustment,Stock allocated to online orders
+add stock,adjustment,Stock allocated to online orders
+rcvd,adjustment,Goods received note
+online,adjustment,Online order allocation
+?,adjustment,Unidentified line

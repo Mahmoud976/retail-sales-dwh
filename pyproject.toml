@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retail-dwh"
+version = "1.0.0"
+description = "End-to-end retail sales data warehouse: Python ETL, Kimball star schema in DuckDB, Power BI marts."
+requires-python = ">=3.10"
+dependencies = [
+    "pandas==2.3.3",
+    "duckdb==1.5.6",
+    "openpyxl==3.1.5",
+    "pyarrow==25.0.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.2", "matplotlib==3.10.9"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

@@ -1,0 +1,15 @@
+pattern,line_type,note
+POST,postage,Postage charge booked as a stock code
+DOT,postage,Postage charge booked as a stock code
+C2,postage,Carriage charge
+BANK CHARGES,fee,Bank charge line
+AMAZONFEE,fee,Marketplace fee line
+CRUK,fee,Charity donation line
+ADJUST,adjustment,Manual stock adjustment
+M,adjustment,Manual entry by finance
+D,adjustment,Discount adjustment
+S,sample,Sample sent to a customer
+PADS,sample,Sample pad
+GIFT,gift_voucher,Gift voucher issued
+DCGS*,gift_voucher,Gift voucher issued (DCGS series)
+GIFT_*,gift_voucher,Gift voucher issued

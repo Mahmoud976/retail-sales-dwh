@@ -1,19 +1,39 @@
 # Online Retail II — end-to-end data warehouse
 
-[![Live dashboard](https://img.shields.io/badge/live%20dashboard-open-4f46e5)](https://raw.githack.com/Mahmoud976/retail-sales-dwh/main/docs/index.html)
 [![CI](https://github.com/Mahmoud976/retail-sales-dwh/actions/workflows/ci.yml/badge.svg)](https://github.com/Mahmoud976/retail-sales-dwh/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.10%2B-3776ab)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-16a34a)](LICENSE)
+[![Live dashboard](https://img.shields.io/badge/live%20dashboard-open-4f46e5)](https://raw.githack.com/Mahmoud976/retail-sales-dwh/main/docs/index.html)
 
 ### ▶ [Open the live dashboard](https://raw.githack.com/Mahmoud976/retail-sales-dwh/main/docs/index.html)
 
-<sub>The page is the committed build in <code>docs/</code>, served as HTML by raw.githack. The GitHub Actions workflow in <code>.github/workflows/pages.yml</code> publishes the same file to GitHub Pages if Pages is switched on for the repository.</sub>
+1.07M messy invoice lines turned into a Kimball star schema in DuckDB: a slowly changing product dimension, six SQL marts, sixteen quality checks, and a dashboard built from the marts.
 
 [![Dashboard](docs/screenshot-desktop.png)](https://raw.githack.com/Mahmoud976/retail-sales-dwh/main/docs/index.html)
 
 <p align="center"><img src="docs/screenshot-phone.png" width="300" alt="The dashboard on a phone"></p>
 
-*Built by the pipeline, not by hand: `make demo` reads the six SQL marts and renders one
-self-contained page - monthly revenue, top markets, RFM segments, cohort retention, top
-products and the sixteen quality checks of the last run. No Power BI licence, no CDN.*
+<sub>The dashboard is the committed build in <code>docs/</code>, served as HTML by raw.githack (it shows a notice page first; one click opens the dashboard). The workflow in <code>.github/workflows/pages.yml</code> publishes the same file to GitHub Pages if Pages is switched on for the repository.</sub>
+
+## Architecture
+
+![Architecture](docs/architecture.svg)
+
+## What this proves
+
+- **Real, dirty data.** The UCI Online Retail II dataset: 1,067,371 rows that double-count nine days across two worksheets, hide returns inside sales, and carry postage and manual adjustments as if they were products. Every cleaning rule is in `src/retail_dwh/transform.py` and covered by a test.
+- **A model with a documented grain.** `dim_date`, `dim_product` (type 2), `dim_customer`, `dim_country` and `fact_sales` at invoice-line grain, with surrogate keys and six marts on top.
+- **A gate, not a hope.** Sixteen checks run at the end of every pipeline and a critical failure exits non-zero: row parity, invoice-line uniqueness, foreign keys, and the revenue arithmetic.
+- **Numbers that reconcile.** 17 tests, a quality report written per run, and a dashboard that renders that report rather than a screenshot of a report.
+
+## What I would say in an interview
+
+- Why nine days of revenue were counted twice, and how I found it: the two worksheets overlap on 1-9 Dec 2010, so the dedupe on (invoice, stock code, quantity, timestamp, price) has to run before anything else.
+- The product dimension is type 2 because 2,787 products get renamed mid-history; a fact row joins the version that was current on the invoice date, not today's name.
+- DuckDB because the whole warehouse is one file: CI builds it in under a minute, and the SQL would run unchanged on Snowflake or BigQuery.
+- What I would do next: incremental loading with a watermark, because re-reading a fixed workbook is fine once and wrong for a live source.
+
+## The project
 
 A retail sales warehouse built the way a data team builds one: a Python
 pipeline that lands and cleans a real, messy transactional dataset, models it
